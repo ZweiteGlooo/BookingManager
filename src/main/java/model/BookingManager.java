@@ -51,13 +51,18 @@ public class BookingManager {
         return false;
     }
 
-    public int countAvailableBooks(){
+    public int countAvailableBooks() throws NullPointerException {
         int count = 0;
         for(Book book : books){
             if(book.isAvailable()){
                 count ++;
             }
         }
+
+        if(books.isEmpty()){
+            throw new NullPointerException();
+        }
+
         return count;
     }
 }
